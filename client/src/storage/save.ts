@@ -1,8 +1,12 @@
 // Progresso local em IndexedDB, com cópia de reserva e verificação de integridade
-export interface Progresso { vitorias: number; vida: number; x: number; y: number; nivel: number; xp: number; area: number; chefeDerrotado: boolean; }
+export interface Progresso { vitorias: number; vida: number; x: number; y: number; nivel: number; xp: number; area: number; chefeDerrotado: boolean;
+  moedas: number; pocoes: number; arma: number; armadura: number; missao: number; aceita: boolean; abates: number;
+  noMar: boolean; barcoX: number; barcoY: number; capitaoDerrotado: boolean; }
 interface Registro { versao: 1; dados: Progresso; soma: number; }
 
-export const INICIAL: Progresso = { vitorias: 0, vida: 100, x: 250, y: 400, nivel: 1, xp: 0, area: 0, chefeDerrotado: false };
+export const INICIAL: Progresso = { vitorias: 0, vida: 100, x: 250, y: 400, nivel: 1, xp: 0, area: 0, chefeDerrotado: false,
+  moedas: 0, pocoes: 1, arma: 0, armadura: 0, missao: 0, aceita: false, abates: 0,
+  noMar: false, barcoX: 580, barcoY: 1200, capitaoDerrotado: false };
 let bloqueado = false; // evita sobrescrever um backup recém-importado
 
 const somar = (d: Progresso) =>

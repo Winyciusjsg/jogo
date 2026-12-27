@@ -23,7 +23,7 @@ export class MenuScene extends Phaser.Scene {
       return b;
     };
 
-    botao(240, 'Continuar', () => this.scene.start('game'));
+    botao(240, 'Continuar', () => this.scene.start(save.noMar ? 'mar' : 'game'));
     let confirmar = false;
     const novo = botao(310, 'Novo jogo', async () => {
       if (!confirmar) {

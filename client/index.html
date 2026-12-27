@@ -12,6 +12,9 @@
     #backup { position: fixed; top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); display: flex; gap: 8px; }
     #backup[hidden] { display: none; }
     #backup button { font: 14px system-ui; padding: 8px 10px; border: 0; border-radius: 6px; background: #16213a; color: #fff; }
+    #painel { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: auto; padding: 12px; background: rgba(22,33,58,.94); color: #fff; font: 17px system-ui; text-align: center; white-space: pre-line; }
+    #painel p { margin: 0; max-width: 32em; }
+    #painel button { font: 16px system-ui; min-width: 260px; padding: 9px; border: 0; border-radius: 8px; color: #16213a; background: #fff; }
     @media (orientation: portrait) { #girar { display: flex; } }
   </style>
 </head>
