@@ -1,8 +1,8 @@
 // Progresso local em IndexedDB, com cópia de reserva e verificação de integridade
-export interface Progresso { vitorias: number; vida: number; x: number; y: number; }
+export interface Progresso { vitorias: number; vida: number; x: number; y: number; nivel: number; xp: number; }
 interface Registro { versao: 1; dados: Progresso; soma: number; }
 
-const INICIAL: Progresso = { vitorias: 0, vida: 100, x: 250, y: 400 };
+export const INICIAL: Progresso = { vitorias: 0, vida: 100, x: 250, y: 400, nivel: 1, xp: 0 };
 let bloqueado = false; // evita sobrescrever um backup recém-importado
 
 const somar = (d: Progresso) =>
@@ -31,7 +31,7 @@ async function ler(chave: string): Promise<unknown> {
 export async function carregar(): Promise<Progresso> {
   for (const chave of ['principal', 'reserva']) {
     const r = await ler(chave);
-    if (valido(r)) return { ...r.dados };
+    if (valido(r)) return { ...INICIAL, ...r.dados };
   }
   return { ...INICIAL };
 }

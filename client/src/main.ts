@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { GameScene } from './scenes/GameScene';
+import { MenuScene } from './scenes/MenuScene';
 import { carregar, exportar, importar } from './storage/save';
 
 // Pede ao navegador para não apagar os dados sozinho
@@ -13,7 +14,7 @@ const game = new Phaser.Game({
   height: 540,
   backgroundColor: '#8fd0e8',
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-  scene: [GameScene],
+  scene: [MenuScene, GameScene],
   callbacks: { preBoot: (g) => g.registry.set('save', progresso) },
 });
 

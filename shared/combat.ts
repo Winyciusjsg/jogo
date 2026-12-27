@@ -18,3 +18,8 @@ export function attack(a: Fighter, b: Fighter, now: number, damage: number, cool
   b.hp = Math.max(0, b.hp - damage);
   return true;
 }
+
+// Evolução do personagem
+export const vidaMaxima = (nivel: number) => 100 + (nivel - 1) * 20;
+export const dano = (nivel: number) => 15 + (nivel - 1) * 3;
+export const xpParaSubir = (nivel: number) => nivel * 50;
